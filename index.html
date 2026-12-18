@@ -49,12 +49,12 @@ input:focus,textarea:focus{border-color:var(--c);outline:2px solid var(--tape)}
 .day.today{border:2px solid var(--c);background:linear-gradient(180deg,#fff5f7,#fff);padding:12px 10px;box-shadow:0 5px 20px #e83a5520}
 .day-top{border-bottom:1px solid var(--line);padding-bottom:10px}.day-name{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:650}.day-date{font-size:24px;font-weight:750;line-height:1.3}.day.today .day-date{color:var(--c2)}
 .day-add{font-size:12px;padding:8px 5px;color:var(--c2);border-style:dashed;border-radius:8px;background:#fff8f9}
-.day-notes{display:grid;gap:7px}.note{background:#fff0f2;border-left:3px solid var(--c);border-radius:8px;padding:9px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px #54202a08}.note-actions{display:flex;gap:5px;margin-top:6px}.note-actions button{font-size:11px;padding:3px 6px}.note-actions .del{color:#9a3347}
+.day-notes{display:grid;gap:7px}.note{background:#fff0f2;border-left:3px solid var(--c);border-radius:8px;padding:9px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px #54202a08;cursor:pointer;position:relative}.note-actions{display:none;gap:6px;margin-top:7px;justify-content:flex-end}.note.open .note-actions{display:flex}.note-actions button{font-size:0;padding:5px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}.note-actions img{width:15px;height:15px;display:block;filter:invert(1);opacity:.85}.note-actions .del{background:#fff0f2;border-color:#f2c2ca}
 .planner-hint{font-size:13px;color:var(--muted);margin:0 0 12px}
 #noteEditor{position:fixed;inset:0;background:#24151b88;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
 #noteEditor.open{display:flex}.editor-card{width:min(440px,100%);background:#fff;border-radius:10px;padding:20px;box-shadow:0 15px 50px #0003;display:grid;gap:13px}.editor-card h3{margin:0;font:700 22px "Segoe UI",system-ui,sans-serif}.editor-card textarea{width:100%;resize:vertical;min-height:130px}.editor-actions{display:flex;gap:8px}.editor-actions button{flex:1}.btn.secondary{background:#f8e8eb;color:var(--dark)}
 @media(max-width:900px){.week-grid{grid-template-columns:repeat(7,minmax(118px,1fr));overflow-x:auto;padding:2px 2px 12px}.day{min-height:300px}.planner-head{align-items:flex-start}.week-nav{flex-wrap:wrap}}
-@media(max-width:560px){header{min-height:72px}#logo{height:42px}header h1{font-size:23px}.week-grid{grid-template-columns:repeat(7,minmax(112px,1fr))}.day{min-height:260px;padding:9px}.day-name{font-size:10px}.day-date{font-size:19px}.note-actions{flex-direction:row}.note-actions button{font-size:10px;padding:4px}}
+@media(max-width:560px){header{min-height:72px}#logo{height:42px}header h1{font-size:23px}.week-grid{grid-template-columns:repeat(7,minmax(112px,1fr))}.day{min-height:260px;padding:9px}.day-name{font-size:10px}.day-date{font-size:19px}.note-actions{flex-direction:row}.note-actions button{font-size:0;padding:5px}}
 
 .hidden{display:none!important}
 #print{display:none}
@@ -209,8 +209,20 @@ function renderWeek(){
    const card=document.createElement("div");card.className="note";
    const body=document.createElement("div");body.textContent=note.text;card.appendChild(body);
    const actions=document.createElement("div");actions.className="note-actions";
-   const edit=document.createElement("button");edit.type="button";edit.textContent="Изменить";edit.onclick=()=>openNote(key,note.id);
-   const del=document.createElement("button");del.type="button";del.className="del";del.textContent="Удалить";del.onclick=()=>{if(confirm("Удалить эту заметку?")){const all=readNotes();all[key]=(all[key]||[]).filter(n=>n.id!==note.id);if(!all[key].length)delete all[key];saveNotes(all);renderWeek()}};
+
+   const edit=document.createElement("button");edit.type="button";edit.title="Изменить";edit.setAttribute("aria-label","Изменить");
+   edit.innerHTML='<img src="редактировать.png" alt="">';
+   edit.onclick=e=>{e.stopPropagation();openNote(key,note.id)};
+
+   const del=document.createElement("button");del.type="button";del.className="del";del.title="Удалить";del.setAttribute("aria-label","Удалить");
+   del.innerHTML='<img src="удалить.png" alt="">';
+   del.onclick=e=>{e.stopPropagation();if(confirm("Удалить эту заметку?")){const all=readNotes();all[key]=(all[key]||[]).filter(n=>n.id!==note.id);if(!all[key].length)delete all[key];saveNotes(all);renderWeek()}};
+
+   card.onclick=()=>{
+    document.querySelectorAll(".note.open").forEach(n=>{if(n!==card)n.classList.remove("open")});
+    card.classList.toggle("open");
+   };
+
    actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
   });
   day.appendChild(list);grid.appendChild(day);
@@ -222,6 +234,7 @@ $("noteForm").onsubmit=e=>{e.preventDefault();const textValue=$("noteText").valu
 $("cancelNote").onclick=closeNote;$("noteEditor").onclick=e=>{if(e.target===$("noteEditor"))closeNote()};
 $("prevWeek").onclick=()=>{weekStart=shiftDate(weekStart,-7);renderWeek()};$("nextWeek").onclick=()=>{weekStart=shiftDate(weekStart,7);renderWeek()};$("thisWeek").onclick=()=>{weekStart=mondayOf(new Date());renderWeek()};
 weekStart=mondayOf(new Date());renderWeek();
+document.addEventListener("click",e=>{if(!e.target.closest(".note"))document.querySelectorAll(".note.open").forEach(n=>n.classList.remove("open"))});
 
 // ===== офлайн-режим =====
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
