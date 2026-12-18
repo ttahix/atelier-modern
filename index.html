@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ателье — квитанции</title>
+<title>Модерн — квитанции</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ателье">
+<meta name="apple-mobile-web-app-title" content="Модерн">
 <meta name="theme-color" content="#d82f45">
 <style>
 :root{--ink:#2b1d22;--c:#e83a55;--c2:#d82f45;--tape:#ffc2cc;--dark:#6b1f33;--paper:#fbf4f5;--card:#fff;--line:#ecd7db;--muted:#7d6a70}
@@ -16,7 +16,7 @@ h1{font-family:Georgia,"Times New Roman",serif}
 header{background:linear-gradient(100deg,#ff4566,#d82f45);color:#fff;padding:max(12px,env(safe-area-inset-top)) 22px 12px;display:flex;align-items:center;gap:14px}
 #logo{height:54px;max-width:150px;object-fit:contain;display:none}
 header h1{font-size:22px;margin:0;flex:1;font-weight:700}
-#num{background:#fff;color:var(--c2);font-weight:700;font-size:14px;padding:6px 12px;border-radius:4px}
+#num{display:none}
 .tape{height:16px;background:repeating-linear-gradient(90deg,var(--c2) 0 1.5px,transparent 1.5px 40px) bottom/100% 14px no-repeat,repeating-linear-gradient(90deg,var(--c2) 0 1px,transparent 1px 8px) bottom/100% 7px no-repeat,#fff;border-bottom:1px solid var(--line)}
 main{max-width:860px;margin:0 auto;padding:22px}
 h2{font-size:24px;margin:0 0 16px}
@@ -29,7 +29,7 @@ h2{font-size:24px;margin:0 0 16px}
 .rep .tile{border-left-color:var(--dark)}
 .sect{min-height:190px;font-size:32px;font-weight:700;color:#fff;border:0;justify-content:flex-end;padding:22px}
 .sect small{font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;font-weight:400;opacity:.8;display:block;margin-top:6px}
-.sect.a{background:linear-gradient(135deg,#ff4566,#d82f45)}.sect.b{background:linear-gradient(135deg,#8c2340,#5a1a2c)}
+.sect.a{background:linear-gradient(135deg,#ff4566,#d82f45)}.sect.b{background:linear-gradient(135deg,#8c2340,#5a1a2c)}.sect.c{background:linear-gradient(135deg,#b34c68,#85334e)}
 .sect:hover,.sect:focus-visible{box-shadow:0 0 0 4px var(--tape)}
 form{background:var(--card);padding:22px;border-radius:6px;border:1.5px solid var(--line);display:grid;gap:16px}
 .pick{font-size:17px;font-weight:600;padding:10px 14px;background:#fde8eb;border-left:6px solid var(--c)}
@@ -41,6 +41,23 @@ input:focus,textarea:focus{border-color:var(--c);outline:2px solid var(--tape)}
 .btn{font:inherit;font-size:19px;font-weight:700;padding:15px;border:0;border-radius:6px;background:linear-gradient(135deg,#ff4566,#d82f45);color:#fff;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--tape)}
 #off{display:none;font-size:13px;background:#fff3;padding:4px 8px;border-radius:4px}
+/* Еженедельник */
+.planner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.week-nav{display:flex;align-items:center;gap:8px}.week-nav button,.day-add,.note-actions button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:8px 11px;font:inherit;cursor:pointer}
+.week-nav button:hover,.day-add:hover,.note-actions button:hover{border-color:var(--c);color:var(--c2)}
+#weekLabel{font-weight:700;min-width:145px;text-align:center}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:#fff;border:1px solid var(--line);border-radius:7px;min-height:290px;padding:10px 8px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.day.today{border:2px solid var(--c);background:#fffafb;padding:9px 7px}
+.day-top{border-bottom:1px solid var(--line);padding-bottom:8px}.day-name{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.day-date{font-size:20px;font-weight:700}.day.today .day-date{color:var(--c2)}
+.day-add{font-size:12px;padding:6px 4px;color:var(--c2);border-style:dashed}
+.day-notes{display:grid;gap:7px}.note{background:#fff0f2;border-left:3px solid var(--c);border-radius:4px;padding:7px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.note-actions{display:flex;gap:5px;margin-top:6px}.note-actions button{font-size:11px;padding:3px 6px}.note-actions .del{color:#9a3347}
+.planner-hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+#noteEditor{position:fixed;inset:0;background:#24151b88;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+#noteEditor.open{display:flex}.editor-card{width:min(440px,100%);background:#fff;border-radius:10px;padding:20px;box-shadow:0 15px 50px #0003;display:grid;gap:13px}.editor-card h3{margin:0;font:700 22px Georgia,serif}.editor-card textarea{width:100%;resize:vertical;min-height:130px}.editor-actions{display:flex;gap:8px}.editor-actions button{flex:1}.btn.secondary{background:#f8e8eb;color:var(--dark)}
+@media(max-width:700px){main{padding:14px}.week-grid{gap:4px}.day{padding:6px 4px;min-height:250px}.day.today{padding:5px 3px}.day-name{font-size:9px}.day-date{font-size:15px}.day-add{font-size:10px;padding:5px 1px}.note{font-size:10px;padding:5px 4px}.note-actions{flex-direction:column}.note-actions button{font-size:10px;padding:3px}}
+@media(max-width:420px){.week-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:220px}.day-name{letter-spacing:0;font-size:8px}.day-date{font-size:13px}}
+
 .hidden{display:none!important}
 #print{display:none}
 @media(max-width:560px){.big,.row{grid-template-columns:1fr}.sect{min-height:130px}}
@@ -73,6 +90,7 @@ input:focus,textarea:focus{border-color:var(--c);outline:2px solid var(--tape)}
   <div class="big">
    <button class="tile sect a" data-sec="sew">Пошив<small>новые изделия</small></button>
    <button class="tile sect b" data-sec="rep">Ремонт<small>подгонка и исправление</small></button>
+   <button class="tile sect c" data-go="s4">Ежедневник<small>примерки, заказы и заметки на неделю</small></button>
   </div>
  </section>
  <section id="s2" class="hidden">
@@ -95,11 +113,23 @@ input:focus,textarea:focus{border-color:var(--c);outline:2px solid var(--tape)}
    <button class="btn" type="submit">Печать квитанции</button>
   </form>
  </section>
+ <section id="s4" class="hidden">
+  <button class="back" data-go="s1">← На главную</button>
+  <div class="planner-head"><h2 style="margin:0">Ежедневник</h2><div class="week-nav"><button id="prevWeek" aria-label="Предыдущая неделя">←</button><span id="weekLabel"></span><button id="nextWeek" aria-label="Следующая неделя">→</button><button id="thisWeek">Сегодня</button></div></div>
+  <p class="planner-hint">Планируйте примерки, выдачу заказов и другие дела. Заметки сохраняются автоматически в этом браузере.</p>
+  <div class="week-grid" id="weekGrid"></div>
+ </section>
 </main>
+<div id="noteEditor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+ <form class="editor-card" id="noteForm"><h3 id="editorTitle">Новая заметка</h3><div id="editorDate" class="pick"></div>
+  <label>Заметка<textarea id="noteText" required maxlength="1500" placeholder="Например: примерка платья в 15:30, клиент Анна..."></textarea></label>
+  <div class="editor-actions"><button class="btn" type="submit">Сохранить</button><button class="btn secondary" type="button" id="cancelNote">Отмена</button></div>
+ </form>
+</div>
 <div id="print"></div>
 <script>
 // ===== НАСТРОЙКИ: правьте здесь =====
-const SHOP={name:"Ателье",contacts:""};   // название и контакты (адрес, телефон) для квитанции
+const SHOP={name:"Модерн",contacts:""};   // название и контакты (адрес, телефон) для квитанции
 const CURRENCY="₽";
 // [название услуги, цена]. Цену можно менять; null — цена вводится вручную
 const SERVICES={
@@ -112,7 +142,7 @@ let cur=null;
 const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const nextNo=()=>+lsGet("atelierNo","1");
-const show=id=>["s1","s2","s3"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+const show=id=>["s1","s2","s3","s4"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fmt=s=>s.split("-").reverse().join(".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -157,6 +187,45 @@ $("f").onsubmit=e=>{
  window.print();
  refreshNo();show("s1");
 };
+// ===== ЕЖЕНЕДЕЛЬНИК =====
+const NOTE_KEY="atelierPlannerNotes";
+let weekStart=null, editingNote=null, activeDate=null;
+const readNotes=()=>{try{return JSON.parse(lsGet(NOTE_KEY,"{}"))||{}}catch(e){return {}}};
+const saveNotes=data=>lsSet(NOTE_KEY,JSON.stringify(data));
+const dateKey=d=>iso(d);
+const parseDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+const shiftDate=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mondayOf=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const dayNames=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const prettyDate=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+function renderWeek(){
+ if(!weekStart)weekStart=mondayOf(new Date());
+ const end=shiftDate(weekStart,6),sameMonth=weekStart.getMonth()===end.getMonth();
+ $("weekLabel").textContent=sameMonth?`${weekStart.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})} – ${end.getDate()} ${end.toLocaleDateString("ru-RU",{month:"long"})}`:`${prettyDate(weekStart)} – ${prettyDate(end)}`;
+ const today=dateKey(new Date()),notes=readNotes(),grid=$("weekGrid");grid.innerHTML="";
+ for(let i=0;i<7;i++){
+  const d=shiftDate(weekStart,i),key=dateKey(d),day=document.createElement("article");day.className="day"+(key===today?" today":"");
+  const top=document.createElement("div");top.className="day-top";top.innerHTML=`<div class="day-name">${dayNames[i]}</div><div class="day-date">${d.getDate()}</div>`;day.appendChild(top);
+  const add=document.createElement("button");add.className="day-add";add.type="button";add.textContent="+ Добавить";add.onclick=()=>openNote(key);day.appendChild(add);
+  const list=document.createElement("div");list.className="day-notes";
+  (notes[key]||[]).forEach(note=>{
+   const card=document.createElement("div");card.className="note";
+   const body=document.createElement("div");body.textContent=note.text;card.appendChild(body);
+   const actions=document.createElement("div");actions.className="note-actions";
+   const edit=document.createElement("button");edit.type="button";edit.textContent="Изменить";edit.onclick=()=>openNote(key,note.id);
+   const del=document.createElement("button");del.type="button";del.className="del";del.textContent="Удалить";del.onclick=()=>{if(confirm("Удалить эту заметку?")){const all=readNotes();all[key]=(all[key]||[]).filter(n=>n.id!==note.id);if(!all[key].length)delete all[key];saveNotes(all);renderWeek()}};
+   actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
+  });
+  day.appendChild(list);grid.appendChild(day);
+ }
+}
+function openNote(key,id=null){activeDate=key;editingNote=id;const found=id?(readNotes()[key]||[]).find(n=>n.id===id):null;$("editorTitle").textContent=found?"Редактировать заметку":"Новая заметка";$("editorDate").textContent=parseDate(key).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});$("noteText").value=found?found.text:"";$("noteEditor").classList.add("open");$("noteText").focus()}
+function closeNote(){$("noteEditor").classList.remove("open");$("noteForm").reset();editingNote=null}
+$("noteForm").onsubmit=e=>{e.preventDefault();const textValue=$("noteText").value.trim();if(!textValue)return;const all=readNotes(),items=all[activeDate]||[];if(editingNote){const item=items.find(n=>n.id===editingNote);if(item)item.text=textValue}else items.push({id:String(Date.now())+Math.random().toString(16).slice(2),text:textValue});all[activeDate]=items;saveNotes(all);closeNote();renderWeek()};
+$("cancelNote").onclick=closeNote;$("noteEditor").onclick=e=>{if(e.target===$("noteEditor"))closeNote()};
+$("prevWeek").onclick=()=>{weekStart=shiftDate(weekStart,-7);renderWeek()};$("nextWeek").onclick=()=>{weekStart=shiftDate(weekStart,7);renderWeek()};$("thisWeek").onclick=()=>{weekStart=mondayOf(new Date());renderWeek()};
+weekStart=mondayOf(new Date());renderWeek();
+
 // ===== офлайн-режим =====
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 const net=()=>{$("off").style.display=navigator.onLine?"none":"inline"};
